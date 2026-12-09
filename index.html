@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Keel · The operating model for leaders</title>
-<meta name="description" content="Keel maps your organization as one connected system so CEOs, COOs and Chiefs of Staff can spot gaps early and fix the one that lifts everything else. Take the free 5-minute health check.">
-<meta property="og:title" content="Keel · The operating model for leaders">
-<meta property="og:description" content="See how your organization really runs, and what to fix first. Free 5-minute health check.">
+<title>Keel · See your organization as one system</title>
+<meta name="description" content="Keel sits on top of the spreadsheets, docs and tools you already use and organizes goals, teams, decisions and work into one live map of how your organization runs. For CEOs, COOs and Chiefs of Staff.">
+<meta property="og:title" content="Keel · See your organization as one system">
+<meta property="og:description" content="See how every function works together, then zoom in on what's breaking. Layers over the tools you already use.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11' fill='none' stroke='%2327477A' stroke-width='1.8'/%3E%3Ccircle cx='13' cy='4' r='2.6' fill='%2327477A'/%3E%3Ccircle cx='21' cy='17' r='2.6' fill='%2327477A'/%3E%3Ccircle cx='5' cy='17' r='2.6' fill='%2327477A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,53 +17,86 @@
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Keel home"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13" cy="4" r="2.4" fill="currentColor"/><circle cx="21" cy="17" r="2.4" fill="currentColor"/><circle cx="5" cy="17" r="2.4" fill="currentColor"/><path d="M13 4 21 17 5 17Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Keel</a>
-  <nav class="links" aria-label="Main"><a href="#model">The model</a><a href="#how">How it works</a><a href="#sizes">Any size</a><a href="#pilot">Pilot</a><a class="btn primary small" href="health-check.html">Free health check</a></nav>
+  <nav class="links" aria-label="Main"><a href="#system">The system</a><a href="#how">How it works</a><a href="#tools">Your tools</a><a href="health-check.html">Health check</a><a class="btn primary small" href="#pilot">Join the pilot</a></nav>
 </div></header>
 
 <main>
 <section class="band"><div class="wrap stack" style="gap:20px">
-  <span class="label">The operating model for CEOs, COOs and Chiefs of Staff</span>
-  <h1>See how your organization really runs, and what to fix first.</h1>
-  <p class="lede">Keel maps your organization as one connected system: direction, ownership, workflow and cadence, powered by people and culture. You see gaps and misalignments early, and you fix the one that lifts everything else.</p>
-  <div class="row"><a class="btn primary" href="health-check.html">Take the free health check</a><a class="btn" href="#pilot">Join the pilot</a></div>
-  <div class="facts" style="margin-top:8px"><div class="fact"><b>5 minutes</b><span class="muted">18 statements, no sign-up</span></div><div class="fact"><b>6 areas</b><span class="muted">One loop that every organization runs</span></div><div class="fact"><b>1 to 2,000+</b><span class="muted">Same model at every size</span></div></div>
+  <span class="label">For CEOs, COOs and Chiefs of Staff</span>
+  <h1>See your whole organization as one system. Then zoom in on what's breaking.</h1>
+  <p class="lede">Keel sits on top of the spreadsheets, docs and tools you already use. It organizes your goals, teams, decisions and work into one live map of how your organization runs, and where it doesn't.</p>
+  <div class="row"><a class="btn primary" href="#pilot">Join the pilot</a><a class="btn" href="#system">See an example</a></div>
+  <p class="hero-note">Works with Google Sheets today. No migration: your teams keep the tools they use now.</p>
+</div></section>
+
+<section class="band" id="system"><div class="wrap stack" style="gap:22px">
+  <div class="stack" style="gap:10px"><span class="label">See the system</span><h2>Every function, and how well they work together</h2>
+  <p class="lede">Each line is a working relationship between two functions. Keel colors it by what it finds in your goals, work, decisions and gaps. Click a line to zoom in on what's behind it.</p></div>
+  <div class="demo">
+    <div class="panel">
+      <div class="legend" aria-label="Legend"><span><i class="dot" style="background:var(--h-strong)"></i>Working well</span><span><i class="dot" style="background:var(--h-steady)"></i>Steady</span><span><i class="dot" style="background:var(--h-strained)"></i>Strained</span><span><i class="dot" style="background:var(--h-critical)"></i>Out of sync</span></div>
+      <div id="orgmap"></div>
+      <div class="stack" style="gap:8px"><span class="label">Connections with issues</span><div class="row" id="issues"></div></div>
+    </div>
+    <div class="panel" id="zoom" aria-live="polite"></div>
+  </div>
+  <p class="muted" style="font-size:13px">Illustration with an example organization.</p>
+</div></section>
+
+<section class="band"><div class="wrap stack" style="gap:22px">
+  <div class="stack" style="gap:10px"><span class="label">What Keel does</span><h2>A system view on top of what you already have</h2></div>
+  <div class="grid3">
+    <div class="card"><span class="num">01 · See the system</span><h3>The whole organization on one map</h3><p class="muted">Who depends on whom, which handoffs are strained, and where goals, owners and capacity don't line up across functions.</p></div>
+    <div class="card"><span class="num">02 · Zoom in</span><h3>From the map to the actual problem</h3><p class="muted">Open any strained connection to see the decision, goal, piece of work or gap behind it, with an owner and a next step.</p></div>
+    <div class="card"><span class="num">03 · Layer over your tools</span><h3>Organize what you have, don't replace it</h3><p class="muted">Keel reads your goals and work from the spreadsheets you already keep and connects them into one system. Nothing to migrate.</p></div>
+  </div>
 </div></section>
 
 <section class="band" id="model"><div class="wrap stack" style="gap:22px">
-  <div class="stack" style="gap:10px"><span class="label">The model</span><h2>One loop, six areas</h2>
-  <p class="lede">Every organization runs the same loop: set direction, give clear ownership, do the work, then review and learn. People and culture power every step. When one step is weak, the steps after it suffer too.</p></div>
+  <div class="stack" style="gap:10px"><span class="label">Functions show where. Six areas show why.</span><h2>Every problem traces back to one of six areas</h2>
+  <p class="lede">Keel tags each problem it finds to one area of the operating model. That tells you what kind of fix it needs: a stalled decision is an ownership problem, not a sales problem.</p></div>
   <div class="panel"><div class="svgbox" id="map"></div></div>
   <div class="grid3" id="areas"></div>
 </div></section>
 
-<section class="band"><div class="wrap stack" style="gap:22px">
-  <div class="stack" style="gap:10px"><span class="label">Systems thinking</span><h2>Why a connected system, not a checklist</h2>
-  <p class="lede">Most problems show up far from where they start. Missed deadlines look like a workflow problem, but often begin with no one owning the decision. Keel follows the connections back to the cause.</p></div>
-  <div class="grid3">
-    <div class="card"><h3>Fix this first</h3><p class="muted">Keel ranks gaps by how weak an area is and how much of the system it touches, so the first fix is the one with the most lift.</p></div>
-    <div class="card"><h3>Out of sync</h3><p class="muted">When two connected areas are far apart, such as strong goals but unclear owners, strength in one isn't carrying through to the other. Keel flags those pairs.</p></div>
-    <div class="card"><h3>Where leaders disagree</h3><p class="muted">Each leader scores privately. Gaps of a point or more between leaders usually mark the real problems, and they're often invisible until you look.</p></div>
+<section class="band" id="how"><div class="wrap stack" style="gap:22px">
+  <div class="stack" style="gap:10px"><span class="label">How it works</span><h2>From your spreadsheets to a weekly operating rhythm</h2></div>
+  <div class="grid4 steps4">
+    <div class="card"><span class="num">01 · Connect</span><h3>Bring in what you have</h3><p class="muted">Link your Google Sheets, or start from Keel's templates for goals, work, decisions and gaps.</p></div>
+    <div class="card"><span class="num">02 · See</span><h3>Get the map</h3><p class="muted">Keel connects goals, teams, work and decisions, and shows where functions are strained or out of sync.</p></div>
+    <div class="card"><span class="num">03 · Zoom in</span><h3>Find the cause</h3><p class="muted">Open any problem to see what's behind it, which of the six areas it comes from, and who owns the fix.</p></div>
+    <div class="card"><span class="num">04 · Run the loop</span><h3>Make it a habit</h3><p class="muted">A weekly list of what needs attention, a brief for your leadership meeting, and a quarterly health check.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="how"><div class="wrap stack" style="gap:22px">
-  <div class="stack" style="gap:10px"><span class="label">How it works</span><h2>From a five-minute check to a weekly operating rhythm</h2></div>
-  <div class="grid3">
-    <div class="card"><span class="num">01 · Score</span><h3>See the whole system</h3><p class="muted">Each leader rates 18 statements across the six areas. Keel shows the overall picture, what to fix first, and where you disagree.</p></div>
-    <div class="card"><span class="num">02 · Connect</span><h3>Link the work to the model</h3><p class="muted">Add goals, work in flight, decisions and known gaps, each tied to an area. Keel shows what's unlinked, unowned, overloaded or stalled.</p></div>
-    <div class="card"><span class="num">03 · Run the loop</span><h3>Make it a habit</h3><p class="muted">A weekly list of what needs attention, a brief for your leadership meeting, and a quarterly re-check to see what moved.</p></div>
+<section class="band" id="tools"><div class="wrap stack" style="gap:22px">
+  <div class="stack" style="gap:10px"><span class="label">Your tools</span><h2>Layers over what you already use</h2>
+  <p class="lede">Keel doesn't ask your teams to change tools. It reads from the ones you have and organizes what it finds into one system.</p></div>
+  <div class="tools">
+    <div class="tool"><span class="status now">Available now</span><h3>Google Sheets</h3><p class="muted">Two-way sync for goals and workstreams. Edit in either place.</p></div>
+    <div class="tool"><span class="status next">On the roadmap</span><h3>Google Drive and Docs</h3><p class="muted">Bring strategy docs, plans and decision notes into the map.</p></div>
+    <div class="tool"><span class="status next">On the roadmap</span><h3>Project tools</h3><p class="muted">Work in flight and its status from tools like Jira, Asana or Linear.</p></div>
+    <div class="tool"><span class="status next">On the roadmap</span><h3>Slack</h3><p class="muted">Weekly briefs and alerts where your leadership team already talks.</p></div>
+    <div class="tool"><span class="status next">On the roadmap</span><h3>HR systems</h3><p class="muted">Teams, roles and capacity, so workload shows up on the map.</p></div>
+    <div class="tool"><span class="status next">Your call</span><h3>Something else?</h3><p class="muted">Tell us in your pilot request what you'd want connected first. Pilot teams set the order.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="sizes"><div class="wrap stack" style="gap:22px">
-  <div class="stack" style="gap:10px"><span class="label">Any size</span><h2>The same model from one person to 2,000+</h2>
-  <p class="lede">The six areas never change. What "good" looks like does, so Keel tailors its guidance to your size.</p></div>
+  <div class="stack" style="gap:10px"><span class="label">Any size</span><h2>From one person to 2,000+</h2>
+  <p class="lede">The system view works the same way at every size. What "good" looks like changes, so Keel tailors its guidance to yours.</p></div>
   <div class="grid4" id="sizecards"></div>
+</div></section>
+
+<section class="band"><div class="wrap narrow">
+  <div class="panel fix"><span class="label">Not ready for a pilot?</span><h2>Start with the free 5-minute health check</h2>
+  <p class="muted">Score your organization in the six areas, see which one to fix first, and get three moves for the next 30 days. No sign-up, and nothing is saved.</p>
+  <div class="row"><a class="btn primary" href="health-check.html">Take the health check</a></div></div>
 </div></section>
 
 <section class="band" id="pilot"><div class="wrap narrow stack" style="gap:22px">
   <div class="stack" style="gap:10px"><span class="label">Private pilot</span><h2>Run Keel with your leadership team</h2>
-  <p class="lede">Keel is in a small private pilot. Tell us about your organization and we'll be in touch about getting your team set up.</p></div>
+  <p class="lede">Keel is in a small private pilot. Tell us about your organization and the tools you use, and we'll be in touch about getting your team set up.</p></div>
   <div class="panel">
     <div id="pilotOff" class="stack" style="gap:12px" hidden>
       <p><b>Pilot sign-ups open soon.</b> If someone shared this site with you, reply to them with your health check results to ask about a spot.</p>
@@ -79,6 +112,7 @@
       <label class="field">Your role<select name="role" required><option value="">Choose one</option><option>CEO or founder</option><option>COO</option><option>Chief of Staff</option><option>Other leadership role</option></select></label>
       <label class="field full">Size<select name="size" required><option value="">Choose one</option><option>Small (1–25 people)</option><option>Growing (25–150 people)</option><option>Scaling (150–1,000 people)</option><option>Large (1,000+ people)</option></select></label>
       <label class="field full">What would you most like to fix? <small>Optional</small><textarea name="message" placeholder="For example: decisions keep getting reopened, or teams don't see how their work connects to our goals."></textarea></label>
+      <label class="field full">Tools you'd want Keel to connect to <small>Optional</small><input name="tools" placeholder="For example: Google Drive, Slack, Jira, Workday"></label>
       <label class="field full" id="resultsField" hidden>Your health check results <small>Included from the check you just took. Edit or clear this if you'd rather not share it.</small><textarea class="mono" name="results" id="resultsText"></textarea></label>
       <div class="full row" style="justify-content:space-between"><span class="muted" style="font-size:13px">We only use this to contact you about the pilot.</span><button class="btn primary" type="submit">Request a pilot spot</button></div>
     </form>
@@ -93,15 +127,17 @@
 </div></footer>
 
 <script src="model.js"></script>
+<script src="orgmap.js"></script>
 <script>
 const drawMap = () => document.getElementById("map").innerHTML = mapSvg(()=>null, null, true);
 drawMap(); onMapLayoutChange(drawMap);
+drawOrgMap(); onMapLayoutChange(drawOrgMap);
 document.getElementById("areas").innerHTML = AREAS.map((a,i)=>`<div class="card"><span class="num">0${i+1}</span><h3>${esc(a.name)}</h3><p style="font-weight:500">${esc(a.ask)}</p><p class="muted">${esc(a.def)}</p></div>`).join("");
 const SIZE_NOTES = {
   seed:"Set up in an hour and spend 30 minutes a week. Agree who decides what with founders, board and funders.",
   early:"Turn founder knowledge into written goals, owners and decision rights as the first managers arrive.",
-  scale:"Find the seams between teams, where work and decisions get stuck, and give each seam an owner.",
-  enterprise:"Run it per business unit and compare. See where shared services and units pull against each other."
+  scale:"See the seams between functions, where work and decisions get stuck, and give each seam an owner.",
+  enterprise:"Map each business unit and the shared services between them, and see where they pull against each other."
 };
 document.getElementById("sizecards").innerHTML = Object.entries(SIZES).map(([k,v])=>`<div class="card"><span class="num">${esc(v.range)}</span><h3>${esc(v.label)}</h3><p class="muted">${esc(SIZE_NOTES[k])}</p><p style="font-size:13px"><b>Good looks like:</b> <span class="muted">${esc(AR.ownership.good[k])}</span></p></div>`).join("");
 document.getElementById("yr").textContent = new Date().getFullYear();
