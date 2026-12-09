@@ -71,6 +71,7 @@
       <div class="row" id="offTake"><a class="btn primary" href="health-check.html">Take the free health check</a></div>
     </div>
     <form class="pilot" method="POST" id="pilotForm" hidden>
+      <input type="hidden" name="_subject" value="Keel pilot request">
       <p class="hidden-field"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <label class="field">Your name<input name="name" autocomplete="name" required></label>
       <label class="field">Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -109,13 +110,13 @@ if (location.hash) document.querySelector(location.hash)?.scrollIntoView({behavi
 
 /* Where pilot requests go. Paste a form service address here (for example https://formspree.io/f/xxxxxxx) to turn the form on.
    Until then the section shows a simple "coming soon" note and lets visitors copy their results. */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formspree.io/f/mwlbvnkz";
 
 /* Bring in health check results, if the visitor just took it in this tab. */
 let saved = null; try { saved = sessionStorage.getItem("keel-results"); } catch(e) {}
 const form = document.getElementById("pilotForm"), msg = document.getElementById("formMsg");
 if (FORM_ENDPOINT) {
-  form.hidden = false;
+  form.hidden = false; form.action = FORM_ENDPOINT;
   if (saved) { document.getElementById("resultsField").hidden = false; document.getElementById("resultsText").value = saved; }
 } else {
   document.getElementById("pilotOff").hidden = false;
@@ -132,6 +133,8 @@ form.addEventListener("submit", async ev => {
   const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sending…";
   try {
     const r = await fetch(FORM_ENDPOINT, {method:"POST", headers:{"Accept":"application/json"}, body:new FormData(form)});
+    /* If the form service refuses a background send (for example it wants a spam check), send the form the ordinary way instead. */
+    if (r.status >= 400 && r.status < 500) { HTMLFormElement.prototype.submit.call(form); return; }
     if (!r.ok) throw new Error(r.status);
     form.hidden = true; msg.hidden = false; msg.className = "notice";
     msg.innerHTML = "<b>Thanks, we've got it.</b> We'll be in touch about the pilot soon.";
